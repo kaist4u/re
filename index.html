@@ -2,11 +2,11 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="같이부동산">
-  <meta name="theme-color" content="#0D1F3C">
+  <meta name="theme-color" content="#FFFFFF">
   <title>같이[가치]부동산 · 매수신청대리 통합 관리</title>
   <style>
 
@@ -68,8 +68,8 @@ html, body {
   display: flex; flex-direction: column;
   z-index: 40;
   transition: transform 0.25s ease;
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
+  padding-top: max(env(safe-area-inset-top, 0px), 12px);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
 }
 .sidebar-brand {
   padding: 18px 16px 14px;
@@ -136,12 +136,25 @@ html, body {
   display: flex; flex-direction: column; min-width: 0;
 }
 .topbar {
-  height: var(--topbar-h); background: rgba(255,255,255,0.92);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  min-height: var(--topbar-h); height: auto;
+  background: #FFFFFF;
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(13, 31, 60, 0.05);
   position: sticky; top: 0; z-index: 30;
   display: flex; align-items: center; gap: 12px;
-  padding: 0 22px;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 22px 12px;
+}
+/* iPadOS 홈 화면 앱(Standalone) 실행 시 상단 상태바·멀티태스킹(•••) 영역과 겹침 완전 방지 */
+@media all and (display-mode: standalone) {
+  .topbar {
+    padding-top: max(calc(env(safe-area-inset-top, 0px) + 14px), 34px);
+  }
+  .sidebar {
+    padding-top: max(calc(env(safe-area-inset-top, 0px) + 10px), 30px);
+  }
+  .drawer-header {
+    padding-top: max(calc(env(safe-area-inset-top, 0px) + 16px), 36px);
+  }
 }
 .menu-toggle {
   display: none; border: 1px solid var(--border); background: #fff;
@@ -365,7 +378,6 @@ table.data-table tbody tr:hover { background: #F8FBFF; }
 .drawer-backdrop {
   position: fixed; inset: 0; background: rgba(13,31,60,0.45);
   z-index: 80; display: none; justify-content: flex-end;
-  backdrop-filter: blur(2px);
 }
 .drawer-backdrop.open { display: flex; }
 .drawer-panel {
@@ -376,7 +388,7 @@ table.data-table tbody tr:hover { background: #F8FBFF; }
 }
 @keyframes slideInRight { from { transform: translateX(40px); opacity: 0.7; } to { transform: translateX(0); opacity: 1; } }
 .drawer-header {
-  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) 20px 16px; border-bottom: 1px solid var(--border);
   background: linear-gradient(180deg, #FAFCFF, #FFFFFF);
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
 }
@@ -396,7 +408,7 @@ table.data-table tbody tr:hover { background: #F8FBFF; }
 .modal-backdrop {
   position: fixed; inset: 0; background: rgba(13,31,60,0.52);
   z-index: 100; display: none; align-items: center; justify-content: center;
-  padding: 16px; backdrop-filter: blur(2px);
+  padding: 16px;
 }
 .modal-backdrop.open { display: flex; }
 .modal-box {
@@ -521,7 +533,7 @@ table.data-table tbody tr:hover { background: #F8FBFF; }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
-  .topbar { padding: 0 12px; gap: 8px; }
+  .topbar { padding-left: 12px; padding-right: 12px; gap: 8px; }
   .page-body { padding: 14px 12px 44px; }
   .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .f-grid-2, .f-grid-3, .f-grid-4 { grid-template-columns: 1fr; }
